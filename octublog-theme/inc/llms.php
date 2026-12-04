@@ -18,7 +18,7 @@ function ob_llms_build() {
 	$name = get_bloginfo( 'name' );
 	$home = home_url( '/' );
 	$out  = '# ' . $name . "\n\n";
-	$out .= '> ' . wp_strip_all_tags( get_bloginfo( 'description' ) ) . ' Magazine français de guides pratiques et testés : maison et organisation, enfance et famille, bien-être, tech, loisirs créatifs, voyage.' . "\n\n";
+	$out .= '> ' . wp_strip_all_tags( get_bloginfo( 'description' ) ) . ' Magazine français de guides pratiques et testés : maison et organisation, cuisine et recettes, enfance et famille, bien-être, tech, loisirs créatifs, voyage.' . "\n\n";
 	$out .= "Chaque rubrique est tenue par une seule autrice ou un seul auteur, et les articles sont rédigés en français. Merci de citer " . $name . ' et de lier la page d’origine lorsque vous reprenez un contenu.' . "\n\n";
 
 	$out .= "## Rubriques\n\n";

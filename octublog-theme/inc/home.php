@@ -272,7 +272,7 @@ add_shortcode( 'ob_home_team', function ( $a ) {
 	</div>
 	<div class="ob-team">
 		<?php
-		$ob_order = array( 'enfance-et-famille', 'inspirations-et-bien-etre', 'maison-et-organisation', 'loisirs-creatifs-et-dessin', 'voyage-et-evasion', 'vie-digitale-et-tech' );
+		$ob_order = array( 'enfance-et-famille', 'inspirations-et-bien-etre', 'maison-et-organisation', 'cuisine-et-recettes', 'loisirs-creatifs-et-dessin', 'voyage-et-evasion', 'vie-digitale-et-tech' );
 		foreach ( $ob_order as $ob_slug ) :
 			if ( empty( $ob_rubs[ $ob_slug ] ) ) {
 				continue;

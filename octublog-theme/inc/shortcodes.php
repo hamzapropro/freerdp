@@ -38,7 +38,7 @@ add_shortcode(
 	}
 );
 
-/** [ob_strip] Link strip with the six rubriques. */
+/** [ob_strip] Link strip with all the rubriques. */
 add_shortcode(
 	'ob_strip',
 	function () {
