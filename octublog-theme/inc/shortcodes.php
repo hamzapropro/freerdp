@@ -43,7 +43,16 @@ add_shortcode(
 	'ob_strip',
 	function () {
 		$html = '<div class="ob-strip"><div class="ob-strip__inner">';
-		foreach ( ob_rubriques() as $rub ) {
+		$rubs  = ob_rubriques();
+		$order = array( 'cuisine-et-recettes', 'maison-et-organisation', 'enfance-et-famille', 'inspirations-et-bien-etre', 'vie-digitale-et-tech', 'loisirs-creatifs-et-dessin', 'voyage-et-evasion' );
+		$sorted = array();
+		foreach ( $order as $slug ) {
+			if ( isset( $rubs[ $slug ] ) ) {
+				$sorted[ $slug ] = $rubs[ $slug ];
+			}
+		}
+		$rubs = $sorted + $rubs;
+		foreach ( $rubs as $rub ) {
 			$html .= '<a href="' . esc_url( $rub['url'] ) . '">' . esc_html( $rub['name'] ) . '<span class="ob-strip__dot" aria-hidden="true"></span></a>';
 		}
 		return $html . '</div></div>';

@@ -511,9 +511,9 @@ body.ob-lock { overflow: hidden; }
 @media (max-width: 1099px) { .ob-strip__inner { justify-content: flex-start; } }
 @media (max-width: 699px) { .ob-strip__inner, .ob-strip a { gap: 18px; } .ob-strip a { font-size: 18px; } }
 
-.ob-catgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 1099px) { .ob-catgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 699px) { .ob-catgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+.ob-catgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1099px) { .ob-catgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 699px) { .ob-catgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .ob-catgrid > :last-child:nth-child(odd) { grid-column: span 2; } }
 .ob-catcard {
 	display: flex; flex-direction: column; padding: 8px; border-radius: 24px; text-decoration: none;
 	background: var(--ob-card); border: 1px solid var(--ob-line);
@@ -554,8 +554,8 @@ body.ob-lock { overflow: hidden; }
 @media (max-width: 1099px) { .ob-feature { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 699px) { .ob-feature > .ob-card .ob-card__title { font-size: 24px; } }
 
-.ob-team { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 24px; }
-@media (max-width: 1099px) { .ob-team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ob-team { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 40px 24px; }
+@media (max-width: 1099px) { .ob-team { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 699px) { .ob-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; } }
 .ob-team__item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; text-decoration: none; }
 .ob-team__item .ob-avatar { width: 128px; height: 128px; margin-bottom: 8px; }
@@ -1121,3 +1121,5 @@ body.ob-lock { overflow: hidden; }
 .ob-catlist__title { font-size: 30px; }
 @media (max-width: 1099px) { .ob-catlist__title { font-size: 28px; } }
 @media (max-width: 699px) { .ob-catlist__title { font-size: 24px; } }
+
+.ob-btn.is-loading { opacity: .6; pointer-events: none; }

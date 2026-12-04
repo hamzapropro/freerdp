@@ -225,4 +225,42 @@
 		events.forEach( function ( e ) { window.addEventListener( e, release, { passive: true, once: true } ); } );
 		window.addEventListener( 'load', function () { setTimeout( release, 8000 ); } );
 	}
+	/* Homepage "Charger plus d'articles": adds the next page of articles in place; the link still works without JavaScript. */
+	var more = document.querySelector( '[data-ob-more]' );
+	var moreGrid = document.querySelector( '[data-ob-more-grid]' );
+	if ( more && moreGrid && window.fetch && window.DOMParser ) {
+		var morePage = 1;
+		more.addEventListener( 'click', function ( e ) {
+			e.preventDefault();
+			if ( more.classList.contains( 'is-loading' ) ) {
+				return;
+			}
+			more.classList.add( 'is-loading' );
+			fetch( more.getAttribute( 'data-ob-more' ).replace( '%d', morePage + 1 ), { credentials: 'same-origin' } )
+				.then( function ( r ) {
+					if ( ! r.ok ) {
+						throw new Error( 'end' );
+					}
+					return r.text();
+				} )
+				.then( function ( html ) {
+					var doc = new DOMParser().parseFromString( html, 'text/html' );
+					var cards = doc.querySelectorAll( '.ob-grid--tall > *' );
+					if ( ! cards.length ) {
+						throw new Error( 'end' );
+					}
+					cards.forEach( function ( c ) { moreGrid.appendChild( document.importNode( c, true ) ); } );
+					morePage++;
+					if ( ! doc.querySelector( '.ob-pagination .next' ) ) {
+						more.hidden = true;
+					}
+				} )
+				.catch( function () {
+					more.hidden = true;
+				} )
+				.then( function () {
+					more.classList.remove( 'is-loading' );
+				} );
+		} );
+	}
 }() );

@@ -134,15 +134,15 @@ add_shortcode( 'ob_home_cats', function () {
 	return ob_get_clean();
 } );
 
-/** [ob_home_latest title="Derniers articles" button="Voir plus d’articles"] */
+/** [ob_home_latest title="Derniers articles" button="Charger plus d’articles"] */
 add_shortcode( 'ob_home_latest', function ( $a ) {
-	$a = shortcode_atts( array( 'title' => 'Derniers articles', 'button' => 'Voir plus d’articles' ), $a );
+	$a = shortcode_atts( array( 'title' => 'Derniers articles', 'button' => 'Charger plus d’articles' ), $a );
 	$ob_latest = ob_home_take( array( 'posts_per_page' => 6 ) );
 	ob_start();
 	?>
 <section class="ob-wrap ob-section">
 	<?php ob_section_head( '02', $a['title'] ); ?>
-	<div class="ob-grid ob-grid--3 ob-grid--tall">
+	<div class="ob-grid ob-grid--3 ob-grid--tall" data-ob-more-grid>
 		<?php
 		foreach ( $ob_latest as $ob_p ) {
 			ob_card( $ob_p );
@@ -150,7 +150,7 @@ add_shortcode( 'ob_home_latest', function ( $a ) {
 		?>
 	</div>
 	<div class="ob-center ob-mt-56">
-		<a class="ob-btn ob-btn--outline" href="<?php echo esc_url( get_pagenum_link( 2 ) ); ?>"><?php echo esc_html( $a['button'] ); ?></a>
+		<a class="ob-btn ob-btn--outline" data-ob-more="<?php echo esc_url( home_url( '/page/%d/' ) ); ?>" href="<?php echo esc_url( get_pagenum_link( 2 ) ); ?>"><?php echo esc_html( $a['button'] ); ?></a>
 	</div>
 </section>
 	<?php
@@ -272,7 +272,7 @@ add_shortcode( 'ob_home_team', function ( $a ) {
 	</div>
 	<div class="ob-team">
 		<?php
-		$ob_order = array( 'enfance-et-famille', 'inspirations-et-bien-etre', 'maison-et-organisation', 'cuisine-et-recettes', 'loisirs-creatifs-et-dessin', 'voyage-et-evasion', 'vie-digitale-et-tech' );
+		$ob_order = array( 'enfance-et-famille', 'inspirations-et-bien-etre', 'maison-et-organisation', 'loisirs-creatifs-et-dessin', 'voyage-et-evasion', 'cuisine-et-recettes', 'vie-digitale-et-tech' );
 		foreach ( $ob_order as $ob_slug ) :
 			if ( empty( $ob_rubs[ $ob_slug ] ) ) {
 				continue;
