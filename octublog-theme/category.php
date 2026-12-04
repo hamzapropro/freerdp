@@ -13,10 +13,11 @@ $ob_owner = ob_author_by_slug( $ob_rub['author'] );
 $ob_paged = max( 1, get_query_var( 'paged' ) );
 $ob_posts = $GLOBALS['wp_query']->posts;
 $ob_feat  = ( 1 === $ob_paged && $ob_posts ) ? array_shift( $ob_posts ) : null;
+$ob_key   = $ob_rub['key'] ?? '';
 ?>
 
 <section class="ob-band" style="<?php echo ob_rub_style( $ob_rub ); // phpcs:ignore ?>--band:<?php echo esc_attr( $ob_rub['tint'] ); ?>">
-	<div class="ob-wrap ob-pagehero">
+	<div class="ob-wrap ob-pagehero ob-pagehero--cat">
 		<div class="ob-pagehero__text">
 			<nav class="ob-crumbs ob-crumbs--ink" aria-label="<?php esc_attr_e( 'Fil d’Ariane', 'octublog' ); ?>">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Accueil', 'octublog' ); ?></a>
@@ -24,9 +25,17 @@ $ob_feat  = ( 1 === $ob_paged && $ob_posts ) ? array_shift( $ob_posts ) : null;
 				<span aria-current="page"><?php echo esc_html( $ob_term->name ); ?></span>
 			</nav>
 			<div class="ob-pagehero__titlerow">
-				<span class="ob-bigicon"><?php echo ob_icon( $ob_rub['icon'], 28 ); // phpcs:ignore ?></span>
-				<h1 class="ob-pagehero__title"><?php echo esc_html( $ob_term->name ); ?><?php echo $ob_paged > 1 ? '<span class="screen-reader-text"> – ' . esc_html( sprintf( __( 'page %d', 'octublog' ), $ob_paged ) ) . '</span>' : ''; ?></h1>
+				<span class="ob-bigicon"><?php echo ob_icon( $ob_rub['icon'], 34 ); // phpcs:ignore ?></span>
+				<div class="ob-titlewrap">
+					<?php if ( 'enf' === $ob_key ) : ?>
+						<span class="ob-titlewrap__blob" aria-hidden="true"></span>
+					<?php endif; ?>
+					<h1 class="ob-pagehero__title"><?php echo esc_html( $ob_term->name ); ?><?php echo $ob_paged > 1 ? '<span class="screen-reader-text"> – ' . esc_html( sprintf( __( 'page %d', 'octublog' ), $ob_paged ) ) . '</span>' : ''; ?></h1>
+				</div>
 			</div>
+			<?php if ( 'loi' === $ob_key ) : ?>
+				<svg class="ob-squiggle" width="220" height="14" viewBox="0 0 220 14" fill="none" aria-hidden="true"><path d="M3 8c22-8 40 5 62 0s40-7 62 0 40 5 90-3" stroke="#D9BE6A" stroke-width="4" stroke-linecap="round"></path></svg>
+			<?php endif; ?>
 			<?php if ( 1 === $ob_paged && ! empty( $ob_rub['long'] ) ) : ?>
 				<div class="ob-clamp" data-ob-clamp>
 					<div class="ob-clamp__body ob-pagehero__lead" id="ob-rub-desc"><?php echo $ob_rub['long']; // phpcs:ignore WordPress.Security.EscapeOutput -- sanitised in ob_rubriques(). ?></div>
@@ -71,7 +80,7 @@ if ( $ob_feat ) :
 <?php endif; ?>
 
 <section class="ob-wrap ob-section">
-	<h2 class="ob-h2 ob-h2--s ob-mb-28"><?php esc_html_e( 'Tous les articles', 'octublog' ); ?></h2>
+	<h2 class="ob-h2 ob-h2--s ob-catlist__title ob-mb-28"><?php esc_html_e( 'Tous les articles', 'octublog' ); ?></h2>
 	<?php if ( $ob_posts ) : ?>
 		<div class="ob-grid ob-grid--3 ob-grid--tall">
 			<?php
